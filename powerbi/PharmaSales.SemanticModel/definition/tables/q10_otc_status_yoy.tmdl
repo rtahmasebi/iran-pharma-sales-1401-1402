@@ -1,0 +1,71 @@
+table q10_otc_status_yoy
+	lineageTag: 2c513a8f-59d7-4b98-a0b2-7eb409062362
+
+	column otc_status
+		dataType: string
+		lineageTag: 06ac2951-8d47-4ab7-a690-458a96c26030
+		summarizeBy: none
+		sourceColumn: otc_status
+
+		annotation SummarizationSetBy = User
+
+	column value_1401
+		dataType: double
+		lineageTag: dddc43ff-9cf6-400c-ab2f-0e403c100266
+		summarizeBy: none
+		sourceColumn: value_1401
+
+		annotation SummarizationSetBy = User
+
+	column value_1402
+		dataType: double
+		lineageTag: 0cc2359f-bd3c-41fe-a1c4-3d95a2725937
+		summarizeBy: none
+		sourceColumn: value_1402
+
+		annotation SummarizationSetBy = User
+
+	column units_1401
+		dataType: double
+		lineageTag: 82fc7622-f15e-4dd3-a102-a35a85a47484
+		summarizeBy: none
+		sourceColumn: units_1401
+
+		annotation SummarizationSetBy = User
+
+	column units_1402
+		dataType: double
+		lineageTag: 44469736-8c60-44a3-abdc-ae3bee063d95
+		summarizeBy: none
+		sourceColumn: units_1402
+
+		annotation SummarizationSetBy = User
+
+	column value_growth_pct
+		dataType: double
+		lineageTag: 16596cb4-1772-464f-a7cb-4e832286b971
+		summarizeBy: none
+		sourceColumn: value_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	column units_growth_pct
+		dataType: double
+		lineageTag: 3763cc86-e637-4afc-aa52-556bbf95ec45
+		summarizeBy: none
+		sourceColumn: units_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	partition q10_otc_status_yoy = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    View = Source{[Schema="analytics",Item="q10_otc_status_yoy"]}[Data],
+				    Typed = Table.TransformColumnTypes(View,{{"otc_status", type text}, {"value_1401", type number}, {"value_1402", type number}, {"units_1401", type number}, {"units_1402", type number}, {"value_growth_pct", type number}, {"units_growth_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

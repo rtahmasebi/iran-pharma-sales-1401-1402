@@ -1,0 +1,11 @@
+# Intermediate CSVs are regenerated from the Excel file by etl/01_excel_to_csv.py
+data/csv/
+
+# Local environment
+.env
+__pycache__/
+*.pyc
+
+# Power BI local cache and user settings
+**/.pbi/
+*.pbix.tmp

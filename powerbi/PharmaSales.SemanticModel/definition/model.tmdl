@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Server","Database","q01_sales_per_year","q02_value_growth_rate","q03_volume_growth_rate","q04_top10_suppliers_by_value","q05_top10_suppliers_volume","q06_top10_distributors_by_volume","q07_top10_distributors_value","q08_sales_by_atc_level1","q09_atc_share_of_total","q10_otc_status_yoy","q10_sales_by_otc_status"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table q01_sales_per_year
+ref table q02_value_growth_rate
+ref table q03_volume_growth_rate
+ref table q04_top10_suppliers_by_value
+ref table q05_top10_suppliers_volume
+ref table q06_top10_distributors_by_volume
+ref table q07_top10_distributors_value
+ref table q08_sales_by_atc_level1
+ref table q09_atc_share_of_total
+ref table q10_otc_status_yoy
+ref table q10_sales_by_otc_status
+

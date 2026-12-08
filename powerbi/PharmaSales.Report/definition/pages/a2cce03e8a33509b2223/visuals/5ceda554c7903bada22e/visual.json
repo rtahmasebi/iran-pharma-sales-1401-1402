@@ -1,0 +1,253 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "5ceda554c7903bada22e",
+  "position": {
+    "x": 19.430740037950663,
+    "y": 84.199873497786214,
+    "z": 3000,
+    "height": 615.30676786843776,
+    "width": 594.25679949399114,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "q06_top10_distributors_by_volume"
+                    }
+                  },
+                  "Property": "distributor_rank"
+                }
+              },
+              "queryRef": "q06_top10_distributors_by_volume.distributor_rank",
+              "nativeQueryRef": "distributor_rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "q06_top10_distributors_by_volume"
+                    }
+                  },
+                  "Property": "distributor_name"
+                }
+              },
+              "queryRef": "q06_top10_distributors_by_volume.distributor_name",
+              "nativeQueryRef": "distributor_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "q06_top10_distributors_by_volume"
+                    }
+                  },
+                  "Property": "units_1401"
+                }
+              },
+              "queryRef": "q06_top10_distributors_by_volume.units_1401",
+              "nativeQueryRef": "units_1401"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "q06_top10_distributors_by_volume"
+                    }
+                  },
+                  "Property": "units_1402"
+                }
+              },
+              "queryRef": "q06_top10_distributors_by_volume.units_1402",
+              "nativeQueryRef": "units_1402"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "q06_top10_distributors_by_volume"
+                    }
+                  },
+                  "Property": "units_growth_pct"
+                }
+              },
+              "queryRef": "q06_top10_distributors_by_volume.units_growth_pct",
+              "nativeQueryRef": "units_growth_pct"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"autosize\": \"none\",\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"config\": {\n    \"text\": {\n      \"font\": \"Segoe UI\",\n      \"fill\": \"#191919\"\n    },\n    \"axis\": {\n      \"labelFont\": \"Segoe UI\",\n      \"titleFont\": \"Segoe UI\"\n    }\n  },\n  \"signals\": [\n    {\n      \"name\": \"W\",\n      \"update\": \"width - 20\"\n    },\n    {\n      \"name\": \"H\",\n      \"update\": \"height - 16\"\n    },\n    {\n      \"name\": \"labelW\",\n      \"value\": 178\n    },\n    {\n      \"name\": \"gap\",\n      \"value\": 24\n    },\n    {\n      \"name\": \"chgW\",\n      \"value\": 74\n    },\n    {\n      \"name\": \"valW\",\n      \"value\": 50\n    },\n    {\n      \"name\": \"rowTop\",\n      \"value\": 80\n    },\n    {\n      \"name\": \"rowBottom\",\n      \"update\": \"H - 22\"\n    },\n    {\n      \"name\": \"panelW\",\n      \"update\": \"(W - labelW - gap * 1) / 1\"\n    },\n    {\n      \"name\": \"px0\",\n      \"update\": \"labelW + gap + 0 * (panelW + gap)\"\n    },\n    {\n      \"name\": \"barW\",\n      \"update\": \"max(40, panelW - chgW - valW)\"\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"rows\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": \"distributor_rank\",\n            \"order\": \"ascending\"\n          }\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"pos\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"words\",\n          \"expr\": \"split(datum.distributor_name, '' '')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"name_lines\",\n          \"expr\": \"length(datum.distributor_name) > 26 ? [join(slice(datum.words, 0, ceil(length(datum.words) / 2)), '' ''), join(slice(datum.words, ceil(length(datum.words) / 2)), '' '')] : [datum.distributor_name]\"\n        }\n      ]\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"y\",\n      \"type\": \"band\",\n      \"domain\": {\n        \"data\": \"rows\",\n        \"field\": \"distributor_rank\",\n        \"sort\": {\n          \"op\": \"min\",\n          \"field\": \"pos\",\n          \"order\": \"ascending\"\n        }\n      },\n      \"range\": [\n        {\n          \"signal\": \"rowTop\"\n        },\n        {\n          \"signal\": \"rowBottom\"\n        }\n      ],\n      \"paddingInner\": 0.3,\n      \"paddingOuter\": 0.15\n    },\n    {\n      \"name\": \"x0\",\n      \"type\": \"linear\",\n      \"domain\": {\n        \"data\": \"rows\",\n        \"fields\": [\n          \"units_1401\",\n          \"units_1402\"\n        ]\n      },\n      \"domainMin\": 0,\n      \"range\": [\n        0,\n        {\n          \"signal\": \"barW\"\n        }\n      ],\n      \"zero\": true,\n      \"nice\": false\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"group\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 10\n          },\n          \"y\": {\n            \"value\": 8\n          },\n          \"width\": {\n            \"signal\": \"W\"\n          },\n          \"height\": {\n            \"signal\": \"H\"\n          }\n        }\n      },\n      \"marks\": [\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"y\": {\n                \"value\": 16\n              },\n              \"text\": {\n                \"value\": \"Q6. Top 10 distributors by sales volume in 1402\"\n              },\n              \"fontSize\": {\n                \"value\": 15\n              },\n              \"fontWeight\": {\n                \"value\": 600\n              },\n              \"fill\": {\n                \"value\": \"#191919\"\n              },\n              \"limit\": {\n                \"signal\": \"W - 140\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"y\": {\n                \"value\": 36\n              },\n              \"text\": {\n                \"value\": \"6 of the 10 sold fewer units, the top 3 lost 14% to 20%\"\n              },\n              \"fontSize\": {\n                \"value\": 12\n              },\n              \"fill\": {\n                \"value\": \"#666666\"\n              },\n              \"limit\": {\n                \"signal\": \"W\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"W - 122\"\n              },\n              \"y\": {\n                \"value\": 7\n              },\n              \"width\": {\n                \"value\": 10\n              },\n              \"height\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"value\": \"#84b9f3\"\n              },\n              \"cornerRadius\": {\n                \"value\": 2\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"W - 108\"\n              },\n              \"y\": {\n                \"value\": 16\n              },\n              \"text\": {\n                \"value\": \"1401\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"value\": \"#666666\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"W - 62\"\n              },\n              \"y\": {\n                \"value\": 7\n              },\n              \"width\": {\n                \"value\": 10\n              },\n              \"height\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"value\": \"#1b64be\"\n              },\n              \"cornerRadius\": {\n                \"value\": 2\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"W - 48\"\n              },\n              \"y\": {\n                \"value\": 16\n              },\n              \"text\": {\n                \"value\": \"1402\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"value\": \"#666666\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"labelW\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"y\": {\n                \"value\": 66\n              },\n              \"text\": {\n                \"value\": \"Distributor\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fontWeight\": {\n                \"value\": 600\n              },\n              \"fill\": {\n                \"value\": \"#666666\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') / 2\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"datum.distributor_rank\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"value\": \"#666666\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"labelW\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') / 2\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"datum.name_lines[0]\"\n              },\n              \"fontSize\": {\n                \"value\": 16\n              },\n              \"fill\": {\n                \"value\": \"#191919\"\n              },\n              \"limit\": {\n                \"signal\": \"labelW - 18\"\n              },\n              \"font\": {\n                \"value\": \"B Nazanin\"\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"dy\": {\n                \"signal\": \"length(datum.name_lines) > 1 ? -9 : 0\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"labelW\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') / 2\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"length(datum.name_lines) > 1 ? datum.name_lines[1] : ''''\"\n              },\n              \"fontSize\": {\n                \"value\": 16\n              },\n              \"fill\": {\n                \"value\": \"#191919\"\n              },\n              \"limit\": {\n                \"signal\": \"labelW - 18\"\n              },\n              \"font\": {\n                \"value\": \"B Nazanin\"\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"dy\": {\n                \"value\": 10\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"x2\": {\n                \"signal\": \"W\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') * 1.215\"\n              },\n              \"stroke\": {\n                \"value\": \"#f1f1f1\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"px0\"\n              },\n              \"y\": {\n                \"value\": 66\n              },\n              \"text\": {\n                \"value\": \"Sales volume, billion units\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fontWeight\": {\n                \"value\": 600\n              },\n              \"fill\": {\n                \"value\": \"#666666\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"px0 + panelW\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"y\": {\n                \"value\": 66\n              },\n              \"text\": {\n                \"value\": \"Change\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fontWeight\": {\n                \"value\": 600\n              },\n              \"fill\": {\n                \"value\": \"#666666\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"px0\"\n              },\n              \"x2\": {\n                \"signal\": \"px0 + panelW\"\n              },\n              \"y\": {\n                \"value\": 73\n              },\n              \"stroke\": {\n                \"value\": \"#c2c2c2\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"px0\"\n              },\n              \"width\": {\n                \"signal\": \"max(1, scale(''x0'', datum.units_1401))\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') / 2 - min(11, bandwidth(''y'') / 2 - 1) - 1\"\n              },\n              \"height\": {\n                \"signal\": \"min(11, bandwidth(''y'') / 2 - 1)\"\n              },\n              \"fill\": {\n                \"value\": \"#84b9f3\"\n              },\n              \"cornerRadiusTopRight\": {\n                \"value\": 3\n              },\n              \"cornerRadiusBottomRight\": {\n                \"value\": 3\n              },\n              \"tooltip\": {\n                \"signal\": \"{''Distributor'': datum.distributor_name, ''1401'': format(datum.units_1401 / 1000000000, '',.2f'') + '' billion units'', ''1402'': format(datum.units_1402 / 1000000000, '',.2f'') + '' billion units'', ''Change'': datum.units_growth_pct == null ? ''new'' : (datum.units_growth_pct > 0 ? ''+'' : datum.units_growth_pct < 0 ? ''−'' : '''') + format(abs(datum.units_growth_pct), '',.1f'') + ''%''}\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"px0\"\n              },\n              \"width\": {\n                \"signal\": \"max(1, scale(''x0'', datum.units_1402))\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') / 2 + 1\"\n              },\n              \"height\": {\n                \"signal\": \"min(11, bandwidth(''y'') / 2 - 1)\"\n              },\n              \"fill\": {\n                \"value\": \"#1b64be\"\n              },\n              \"cornerRadiusTopRight\": {\n                \"value\": 3\n              },\n              \"cornerRadiusBottomRight\": {\n                \"value\": 3\n              },\n              \"tooltip\": {\n                \"signal\": \"{''Distributor'': datum.distributor_name, ''1401'': format(datum.units_1401 / 1000000000, '',.2f'') + '' billion units'', ''1402'': format(datum.units_1402 / 1000000000, '',.2f'') + '' billion units'', ''Change'': datum.units_growth_pct == null ? ''new'' : (datum.units_growth_pct > 0 ? ''+'' : datum.units_growth_pct < 0 ? ''−'' : '''') + format(abs(datum.units_growth_pct), '',.1f'') + ''%''}\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"px0 + scale(''x0'', datum.units_1401) + 5\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') / 2 - min(11, bandwidth(''y'') / 2 - 1) / 2 - 1\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"format(datum.units_1401 / 1000000000, '',.2f'')\"\n              },\n              \"fontSize\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"value\": \"#666666\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"px0 + scale(''x0'', datum.units_1402) + 5\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') / 2 + min(11, bandwidth(''y'') / 2 - 1) / 2 + 1\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"format(datum.units_1402 / 1000000000, '',.2f'')\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fontWeight\": {\n                \"value\": 600\n              },\n              \"fill\": {\n                \"value\": \"#191919\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"symbol\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"px0 + panelW - 58\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') / 2\"\n              },\n              \"shape\": {\n                \"signal\": \"datum.units_growth_pct < 0 ? ''triangle-down'' : ''triangle-up''\"\n              },\n              \"size\": {\n                \"value\": 46\n              },\n              \"fill\": {\n                \"signal\": \"datum.units_growth_pct < 0 ? ''#dc3c3d'' : ''#008a17''\"\n              },\n              \"opacity\": {\n                \"signal\": \"datum.units_growth_pct == null || datum.units_growth_pct == 0 ? 0 : 1\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"px0 + panelW\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.distributor_rank) + bandwidth(''y'') / 2\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"datum.units_growth_pct == null ? ''new'' : (datum.units_growth_pct > 0 ? ''+'' : datum.units_growth_pct < 0 ? ''−'' : '''') + format(abs(datum.units_growth_pct), '',.1f'') + ''%''\"\n              },\n              \"fontSize\": {\n                \"value\": 12\n              },\n              \"fontWeight\": {\n                \"value\": 600\n              },\n              \"fill\": {\n                \"signal\": \"datum.units_growth_pct == null || datum.units_growth_pct == 0 ? ''#191919'' : datum.units_growth_pct > 0 ? ''#008a17'' : ''#dc3c3d''\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"y\": {\n                \"signal\": \"H - 4\"\n              },\n              \"text\": {\n                \"value\": \"Ranked by 1402 sales volume. Renamed distributors are merged first (see README).\"\n              },\n              \"fontSize\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"value\": \"#666666\"\n              },\n              \"limit\": {\n                \"signal\": \"W\"\n              }\n            }\n          }\n        }\n      ]\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "615D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "594D"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

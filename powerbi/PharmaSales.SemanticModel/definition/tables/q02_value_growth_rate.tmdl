@@ -1,0 +1,47 @@
+table q02_value_growth_rate
+	lineageTag: 18f6991a-9f57-4e8e-ac18-1b403dd30163
+
+	column value_1401
+		dataType: double
+		lineageTag: 9a187489-7c65-4142-aca1-fa961073c2de
+		summarizeBy: none
+		sourceColumn: value_1401
+
+		annotation SummarizationSetBy = User
+
+	column value_1402
+		dataType: double
+		lineageTag: 94d7dbf2-2adf-4e5a-a4b3-5dab90f24fca
+		summarizeBy: none
+		sourceColumn: value_1402
+
+		annotation SummarizationSetBy = User
+
+	column value_change
+		dataType: double
+		lineageTag: a100deca-1d9a-4690-ac38-9afb6a215e0e
+		summarizeBy: none
+		sourceColumn: value_change
+
+		annotation SummarizationSetBy = User
+
+	column value_growth_pct
+		dataType: double
+		lineageTag: d9799208-c98e-4c42-a03a-bcd8effcb37d
+		summarizeBy: none
+		sourceColumn: value_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	partition q02_value_growth_rate = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    View = Source{[Schema="analytics",Item="q02_value_growth_rate"]}[Data],
+				    Typed = Table.TransformColumnTypes(View,{{"value_1401", type number}, {"value_1402", type number}, {"value_change", type number}, {"value_growth_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

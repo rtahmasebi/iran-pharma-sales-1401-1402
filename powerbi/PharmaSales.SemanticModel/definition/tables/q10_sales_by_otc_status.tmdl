@@ -1,0 +1,64 @@
+table q10_sales_by_otc_status
+	lineageTag: 68c90aae-eca7-4dea-ac75-6c864a5ebc57
+
+	column sales_year
+		dataType: int64
+		formatString: 0
+		lineageTag: bac78c96-1d64-4f50-ae98-5de48f5f4efb
+		summarizeBy: none
+		sourceColumn: sales_year
+
+		annotation SummarizationSetBy = User
+
+	column otc_status
+		dataType: string
+		lineageTag: c218e8e5-33e0-4f68-a869-15fb0e5541a3
+		summarizeBy: none
+		sourceColumn: otc_status
+
+		annotation SummarizationSetBy = User
+
+	column sales_value_rial
+		dataType: double
+		lineageTag: 5eba979a-22fd-4b12-a02a-6c443a23efcf
+		summarizeBy: none
+		sourceColumn: sales_value_rial
+
+		annotation SummarizationSetBy = User
+
+	column sales_volume_units
+		dataType: double
+		lineageTag: a6ef3d24-0c80-4665-a87d-3a43fa18f77c
+		summarizeBy: none
+		sourceColumn: sales_volume_units
+
+		annotation SummarizationSetBy = User
+
+	column value_share_pct
+		dataType: double
+		lineageTag: 1e60fbbf-bd1e-48f1-a275-d7b03b864979
+		summarizeBy: none
+		sourceColumn: value_share_pct
+
+		annotation SummarizationSetBy = User
+
+	column volume_share_pct
+		dataType: double
+		lineageTag: c1461590-c228-40bd-ad47-6aed8f2480be
+		summarizeBy: none
+		sourceColumn: volume_share_pct
+
+		annotation SummarizationSetBy = User
+
+	partition q10_sales_by_otc_status = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    View = Source{[Schema="analytics",Item="q10_sales_by_otc_status"]}[Data],
+				    Typed = Table.TransformColumnTypes(View,{{"sales_year", Int64.Type}, {"otc_status", type text}, {"sales_value_rial", type number}, {"sales_volume_units", type number}, {"value_share_pct", type number}, {"volume_share_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

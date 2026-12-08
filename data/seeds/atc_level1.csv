@@ -1,0 +1,16 @@
+atc_l1_code,atc_l1_name,atc_l1_short_name
+A,Alimentary tract and metabolism,Alimentary & metabolism
+B,Blood and blood forming organs,Blood
+C,Cardiovascular system,Cardiovascular
+D,Dermatologicals,Dermatologicals
+G,Genito-urinary system and sex hormones,Genito-urinary & sex hormones
+H,"Systemic hormonal preparations, excluding sex hormones and insulins",Systemic hormones
+J,Antiinfectives for systemic use,Anti-infectives
+L,Antineoplastic and immunomodulating agents,Oncology & immunology
+M,Musculo-skeletal system,Musculo-skeletal
+N,Nervous system,Nervous system
+P,"Antiparasitic products, insecticides and repellents",Antiparasitics
+R,Respiratory system,Respiratory
+S,Sensory organs,Sensory organs
+V,Various,Various
+U,Unclassified (no ATC code in source),Unclassified

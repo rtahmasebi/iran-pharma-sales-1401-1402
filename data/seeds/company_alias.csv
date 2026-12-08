@@ -1,0 +1,22 @@
+entity_type,source_name,canonical_name,shared_irc_pct,confidence,note
+distributor,رازی,پخش رازی,72,high,Same company; 1402 file adds the word "Pakhsh"
+distributor,بهستان پخش,پخش بهستان,81,high,Word order changed between years
+distributor,شفا آراد,دارو بهداشت شفا آراد,77,high,Short name in 1401 vs full name in 1402
+distributor,پخش اکسیر,پخش دارویی اکسیر,77,high,Full name in 1402
+distributor,شرکت دایا دارو,دایا دارو,67,high,"Prefix ""Sherkat"" dropped in 1402"
+distributor,شرکت پوراپخش,پوراپخش,73,high,"Prefix ""Sherkat"" dropped in 1402"
+distributor,شرکت قاسم ایران,قاسم ایران,62,high,"Prefix ""Sherkat"" dropped in 1402"
+distributor,دی دارو امید,پخش دی دارو امید,63,high,"1402 file adds the word ""Pakhsh"""
+distributor,یا را طب ثامن,یاراطب ثامن,62,high,Spacing difference only
+distributor,داروگستر نخبگان,دارو گستر نخبگان,68,high,Spacing difference only
+distributor,شرکت پخش سها هلال,پخش سها هلال,64,high,"Prefix ""Sherkat"" dropped in 1402"
+distributor,تجهیزگران طب نوین,پخش سراسری تجهیزگران طب نوین,76,high,Full name in 1402
+distributor,مشاطب,پخش سراسری مشاء طب,78,high,Short name in 1401 vs full name in 1402
+distributor,شرکت پخش سراسری نوش دارو مداوا,پخش نوش دارو مداوا,63,high,Shortened name in 1402
+distributor,پخش کارن,پخش مکمل کارن,86,high,Full name in 1402
+distributor,مشکات فارمد توزیع,شرکت مشکات فامد توزیع,76,high,Spelling variant (Farmed / Famed)
+distributor,بهداشت سلامت آوندفر,پخش بهداشت سلامت آوندفر,,medium,"Name match only (1402 adds ""Pakhsh""); small distributor"
+supplier,تحقیقاتی و تولیدی سیناژن,تحقیقاتی وتولیدی سینا ژن,87,high,Spacing difference only (CinnaGen)
+supplier,داروئی و بهداشتی لقمان (سهام عام ),داروئی و بهداشتی لقمان,84,high,Legal suffix dropped in 1402
+supplier,تولیدی فاران شیمی تویسرکان,داروسازی فاران شیمی,87,high,Renamed; 40 of 46 product licences (IRC) are identical
+supplier,اریکا فارمد فرتاک,داروسازی اریکا فارمد,50,medium,Renamed; 4 of 8 product licences (IRC) are identical

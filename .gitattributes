@@ -1,0 +1,3 @@
+# count the SQL files in the language bar, but not the dump
+*.sql linguist-language=SQL linguist-detectable
+db/pharma_dump.sql linguist-generated

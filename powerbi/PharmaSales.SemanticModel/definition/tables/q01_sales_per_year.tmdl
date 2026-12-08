@@ -1,0 +1,42 @@
+table q01_sales_per_year
+	lineageTag: 042edfb3-2fd6-49bf-a6dd-5d1c36ad5e2f
+
+	column sales_year
+		dataType: int64
+		formatString: 0
+		lineageTag: ec3c1273-898e-4cbb-a781-f3cfeb246480
+		summarizeBy: none
+		sourceColumn: sales_year
+
+		annotation SummarizationSetBy = User
+
+	column sales_value_rial
+		dataType: double
+		lineageTag: 6e5632e9-bb55-40a1-a041-f3fd034fa716
+		summarizeBy: none
+		sourceColumn: sales_value_rial
+
+		annotation SummarizationSetBy = User
+
+	column sales_volume_units
+		dataType: double
+		lineageTag: 598cc32c-8cac-4516-ac3f-ab9b4c6a29ea
+		summarizeBy: none
+		sourceColumn: sales_volume_units
+
+		annotation SummarizationSetBy = User
+
+	partition q01_sales_per_year = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    View = Source{[Schema="analytics",Item="q01_sales_per_year"]}[Data],
+				    Typed = Table.TransformColumnTypes(View,{{"sales_year", Int64.Type}, {"sales_value_rial", type number}, {"sales_volume_units", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

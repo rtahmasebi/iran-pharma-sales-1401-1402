@@ -1,0 +1,80 @@
+table q09_atc_share_of_total
+	lineageTag: 56f6930a-bf99-432d-a3c2-45bc9113db5b
+
+	column sales_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4689a701-4f82-4190-a7e6-497bd59665d3
+		summarizeBy: none
+		sourceColumn: sales_year
+
+		annotation SummarizationSetBy = User
+
+	column atc_l1_code
+		dataType: string
+		lineageTag: 56428efd-d482-423a-ad21-b16c6352c97e
+		summarizeBy: none
+		sourceColumn: atc_l1_code
+
+		annotation SummarizationSetBy = User
+
+	column atc_l1_name
+		dataType: string
+		lineageTag: 6c4b6194-9c07-4b3e-a87d-d1e490c8dde3
+		summarizeBy: none
+		sourceColumn: atc_l1_name
+
+		annotation SummarizationSetBy = User
+
+	column atc_l1_short_name
+		dataType: string
+		lineageTag: d60f8d82-6772-47c9-a588-c439f1d42d81
+		summarizeBy: none
+		sourceColumn: atc_l1_short_name
+
+		annotation SummarizationSetBy = User
+
+	column sales_value_rial
+		dataType: double
+		lineageTag: 6c77cdf3-30bf-4e32-adeb-414c41150b1c
+		summarizeBy: none
+		sourceColumn: sales_value_rial
+
+		annotation SummarizationSetBy = User
+
+	column sales_volume_units
+		dataType: double
+		lineageTag: 9174287d-04bf-436e-a074-bb3c004bff2a
+		summarizeBy: none
+		sourceColumn: sales_volume_units
+
+		annotation SummarizationSetBy = User
+
+	column value_share_pct
+		dataType: double
+		lineageTag: 2e2dd38f-b583-45da-a054-2eabb6baef0a
+		summarizeBy: none
+		sourceColumn: value_share_pct
+
+		annotation SummarizationSetBy = User
+
+	column volume_share_pct
+		dataType: double
+		lineageTag: 76a7917a-bde6-4def-aef5-9cab2b29ba0a
+		summarizeBy: none
+		sourceColumn: volume_share_pct
+
+		annotation SummarizationSetBy = User
+
+	partition q09_atc_share_of_total = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    View = Source{[Schema="analytics",Item="q09_atc_share_of_total"]}[Data],
+				    Typed = Table.TransformColumnTypes(View,{{"sales_year", Int64.Type}, {"atc_l1_code", type text}, {"atc_l1_name", type text}, {"atc_l1_short_name", type text}, {"sales_value_rial", type number}, {"sales_volume_units", type number}, {"value_share_pct", type number}, {"volume_share_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

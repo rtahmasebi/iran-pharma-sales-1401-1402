@@ -1,0 +1,64 @@
+table q05_top10_suppliers_volume
+	lineageTag: 806be689-552a-4346-a977-44006e1152c9
+
+	column supplier_rank
+		dataType: int64
+		formatString: #,0
+		lineageTag: f7552490-53c1-4da2-a309-55d58ad456b2
+		summarizeBy: none
+		sourceColumn: supplier_rank
+
+		annotation SummarizationSetBy = User
+
+	column supplier_name
+		dataType: string
+		lineageTag: 7004b672-e51f-46fe-a806-0994d9a3b38e
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = User
+
+	column units_1401
+		dataType: double
+		lineageTag: 8026b095-6246-4765-a43b-ad8c98994e7c
+		summarizeBy: none
+		sourceColumn: units_1401
+
+		annotation SummarizationSetBy = User
+
+	column units_1402
+		dataType: double
+		lineageTag: a156342a-ca05-494e-ab13-5ee8b762bff7
+		summarizeBy: none
+		sourceColumn: units_1402
+
+		annotation SummarizationSetBy = User
+
+	column units_change
+		dataType: double
+		lineageTag: 81b9a015-02ba-4155-a389-7790079f2bbd
+		summarizeBy: none
+		sourceColumn: units_change
+
+		annotation SummarizationSetBy = User
+
+	column units_growth_pct
+		dataType: double
+		lineageTag: 556a8dc7-3ba5-4624-aa74-e5d9d034c5fe
+		summarizeBy: none
+		sourceColumn: units_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	partition q05_top10_suppliers_volume = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    View = Source{[Schema="analytics",Item="q05_top10_suppliers_volume"]}[Data],
+				    Typed = Table.TransformColumnTypes(View,{{"supplier_rank", Int64.Type}, {"supplier_name", type text}, {"units_1401", type number}, {"units_1402", type number}, {"units_change", type number}, {"units_growth_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

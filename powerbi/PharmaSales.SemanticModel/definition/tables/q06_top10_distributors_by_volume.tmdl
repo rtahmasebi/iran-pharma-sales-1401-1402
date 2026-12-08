@@ -1,0 +1,73 @@
+table q06_top10_distributors_by_volume
+	lineageTag: 6a5c3203-c4d0-4d87-ab13-d45cdb3de839
+
+	column distributor_rank
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9ffade77-236c-4d16-a5d1-35ca421a32f8
+		summarizeBy: none
+		sourceColumn: distributor_rank
+
+		annotation SummarizationSetBy = User
+
+	column distributor_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b7eba14-cacd-4577-aa0c-5ba14d9b78a9
+		summarizeBy: none
+		sourceColumn: distributor_key
+
+		annotation SummarizationSetBy = User
+
+	column distributor_name
+		dataType: string
+		lineageTag: 6f60dcd5-d45b-4b7e-a81c-743adb3c8f5c
+		summarizeBy: none
+		sourceColumn: distributor_name
+
+		annotation SummarizationSetBy = User
+
+	column units_1401
+		dataType: double
+		lineageTag: 3b2978fb-240f-41bf-a9f0-3cf849c4d986
+		summarizeBy: none
+		sourceColumn: units_1401
+
+		annotation SummarizationSetBy = User
+
+	column units_1402
+		dataType: double
+		lineageTag: 6bad6303-71bb-47aa-a5a5-fa7eaf64a4d7
+		summarizeBy: none
+		sourceColumn: units_1402
+
+		annotation SummarizationSetBy = User
+
+	column units_change
+		dataType: double
+		lineageTag: d0c2a26f-8b30-41ae-a694-31cc61b1363a
+		summarizeBy: none
+		sourceColumn: units_change
+
+		annotation SummarizationSetBy = User
+
+	column units_growth_pct
+		dataType: double
+		lineageTag: f302c823-3809-4618-ab83-2abd37b57bab
+		summarizeBy: none
+		sourceColumn: units_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	partition q06_top10_distributors_by_volume = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    View = Source{[Schema="analytics",Item="q06_top10_distributors_by_volume"]}[Data],
+				    Typed = Table.TransformColumnTypes(View,{{"distributor_rank", Int64.Type}, {"distributor_key", Int64.Type}, {"distributor_name", type text}, {"units_1401", type number}, {"units_1402", type number}, {"units_change", type number}, {"units_growth_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

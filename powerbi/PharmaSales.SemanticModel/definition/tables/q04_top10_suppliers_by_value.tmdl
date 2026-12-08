@@ -1,0 +1,73 @@
+table q04_top10_suppliers_by_value
+	lineageTag: c5772dde-7bb9-4bf4-aede-b4bf8ecf2595
+
+	column supplier_rank
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5e5c4b3c-09d7-475d-a7b7-b8276ec978f1
+		summarizeBy: none
+		sourceColumn: supplier_rank
+
+		annotation SummarizationSetBy = User
+
+	column supplier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ec9566b-0e6e-4a7d-a8b7-9c7f7baaf8e8
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		annotation SummarizationSetBy = User
+
+	column supplier_name
+		dataType: string
+		lineageTag: b799f251-50cf-451f-a081-bd01bd3cc1c2
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = User
+
+	column value_1401
+		dataType: double
+		lineageTag: 64afe5df-1afe-40bf-ae18-99e5f40d1b75
+		summarizeBy: none
+		sourceColumn: value_1401
+
+		annotation SummarizationSetBy = User
+
+	column value_1402
+		dataType: double
+		lineageTag: e077e13b-837b-4be1-a3e3-1abdae277230
+		summarizeBy: none
+		sourceColumn: value_1402
+
+		annotation SummarizationSetBy = User
+
+	column value_change
+		dataType: double
+		lineageTag: 513185ee-911c-4fda-a8db-b4fe7d839267
+		summarizeBy: none
+		sourceColumn: value_change
+
+		annotation SummarizationSetBy = User
+
+	column value_growth_pct
+		dataType: double
+		lineageTag: 1d1798a1-ecf8-4bbe-ace6-c40e19b964f2
+		summarizeBy: none
+		sourceColumn: value_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	partition q04_top10_suppliers_by_value = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    View = Source{[Schema="analytics",Item="q04_top10_suppliers_by_value"]}[Data],
+				    Typed = Table.TransformColumnTypes(View,{{"supplier_rank", Int64.Type}, {"supplier_key", Int64.Type}, {"supplier_name", type text}, {"value_1401", type number}, {"value_1402", type number}, {"value_change", type number}, {"value_growth_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

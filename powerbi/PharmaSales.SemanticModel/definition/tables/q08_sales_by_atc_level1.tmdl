@@ -1,0 +1,87 @@
+table q08_sales_by_atc_level1
+	lineageTag: 7ffd7624-7976-4615-a9e8-67b639c92590
+
+	column atc_l1_code
+		dataType: string
+		lineageTag: 030250a7-decf-4d26-aadb-3fe9eeae3d11
+		summarizeBy: none
+		sourceColumn: atc_l1_code
+
+		annotation SummarizationSetBy = User
+
+	column atc_l1_name
+		dataType: string
+		lineageTag: 6e894629-77dd-490a-a9c3-b183f82f4484
+		summarizeBy: none
+		sourceColumn: atc_l1_name
+
+		annotation SummarizationSetBy = User
+
+	column atc_l1_short_name
+		dataType: string
+		lineageTag: c1c71083-76c6-4122-a8eb-fd751bfd174d
+		summarizeBy: none
+		sourceColumn: atc_l1_short_name
+
+		annotation SummarizationSetBy = User
+
+	column value_1401
+		dataType: double
+		lineageTag: 29491be8-e61c-4d78-a9ab-118cf90b85d6
+		summarizeBy: none
+		sourceColumn: value_1401
+
+		annotation SummarizationSetBy = User
+
+	column value_1402
+		dataType: double
+		lineageTag: 3ebcad55-6f5b-4988-a8d3-87958d9aac65
+		summarizeBy: none
+		sourceColumn: value_1402
+
+		annotation SummarizationSetBy = User
+
+	column units_1401
+		dataType: double
+		lineageTag: ddbe24f3-f7b5-4bc5-a952-6648ef796388
+		summarizeBy: none
+		sourceColumn: units_1401
+
+		annotation SummarizationSetBy = User
+
+	column units_1402
+		dataType: double
+		lineageTag: 1aa0ca3d-1972-4e5f-a1ad-a032543feff1
+		summarizeBy: none
+		sourceColumn: units_1402
+
+		annotation SummarizationSetBy = User
+
+	column value_growth_pct
+		dataType: double
+		lineageTag: 080b8e41-a40a-4d18-a12f-d8545bffe0be
+		summarizeBy: none
+		sourceColumn: value_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	column units_growth_pct
+		dataType: double
+		lineageTag: 06af9a3a-9a94-496b-a4ec-8e903818a8ef
+		summarizeBy: none
+		sourceColumn: units_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	partition q08_sales_by_atc_level1 = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    View = Source{[Schema="analytics",Item="q08_sales_by_atc_level1"]}[Data],
+				    Typed = Table.TransformColumnTypes(View,{{"atc_l1_code", type text}, {"atc_l1_name", type text}, {"atc_l1_short_name", type text}, {"value_1401", type number}, {"value_1402", type number}, {"units_1401", type number}, {"units_1402", type number}, {"value_growth_pct", type number}, {"units_growth_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

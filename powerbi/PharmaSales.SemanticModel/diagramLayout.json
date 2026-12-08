@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 284,
+            "y": 38
+          },
+          "nodeIndex": "q01_sales_per_year",
+          "nodeLineageTag": "042edfb3-2fd6-49bf-a6dd-5d1c36ad5e2f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 62
+          },
+          "nodeIndex": "q02_value_growth_rate",
+          "nodeLineageTag": "18f6991a-9f57-4e8e-ac18-1b403dd30163",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 26
+          },
+          "nodeIndex": "q03_volume_growth_rate",
+          "nodeLineageTag": "09e47a3d-d02b-4778-a56f-9fb81c8643fd",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 2
+          },
+          "nodeIndex": "q04_top10_suppliers_by_value",
+          "nodeLineageTag": "c5772dde-7bb9-4bf4-aede-b4bf8ecf2595",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 14
+          },
+          "nodeIndex": "q05_top10_suppliers_volume",
+          "nodeLineageTag": "806be689-552a-4346-a977-44006e1152c9",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 2
+          },
+          "nodeIndex": "q06_top10_distributors_by_volume",
+          "nodeLineageTag": "6a5c3203-c4d0-4d87-ab13-d45cdb3de839",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 14
+          },
+          "nodeIndex": "q07_top10_distributors_value",
+          "nodeLineageTag": "0168baa8-03c3-4fb9-a629-bfb1c22d0e5d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 2
+          },
+          "nodeIndex": "q08_sales_by_atc_level1",
+          "nodeLineageTag": "7ffd7624-7976-4615-a9e8-67b639c92590",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 14
+          },
+          "nodeIndex": "q09_atc_share_of_total",
+          "nodeLineageTag": "56f6930a-bf99-432d-a3c2-45bc9113db5b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 26
+          },
+          "nodeIndex": "q10_otc_status_yoy",
+          "nodeLineageTag": "2c513a8f-59d7-4b98-a0b2-7eb409062362",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 0
+          },
+          "nodeIndex": "q10_sales_by_otc_status",
+          "nodeLineageTag": "68c90aae-eca7-4dea-ac75-6c864a5ebc57",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
